@@ -55,6 +55,14 @@ public class Hub extends TextWebSocketHandler implements WebSocketConfigurer {
             }
         }
     }
+    /** Chat and commentary: live only, never replayed. */
+    synchronized void send(String match, Object message) {
+        try {
+            String msg = json.writeValueAsString(message);
+            for (Client c : clients.values()) if (c.match().equals(match)) c.queue().offer(msg);
+        } catch (Exception e) { throw new IllegalStateException(e); }
+    }
+    boolean hasViewers(String match) { return clients.values().stream().anyMatch(c -> c.match().equals(match)); }
     private void drop(WebSocketSession s) {
         clients.remove(s.getId());
         try { s.close(); } catch (Exception ignored) {}

@@ -9,3 +9,5 @@ CREATE TABLE IF NOT EXISTS sessions(token VARCHAR(64) PRIMARY KEY, user_id VARCH
 CREATE TABLE IF NOT EXISTS predictions(
  match_id VARCHAR(40), game INT, innings INT, over_no INT, user_id VARCHAR(36), bucket INT,
  PRIMARY KEY(match_id, game, innings, over_no, user_id));
+CREATE TABLE IF NOT EXISTS chat(match_id VARCHAR(40), at_ms BIGINT, name VARCHAR(80), body VARCHAR(300));
+CREATE TABLE IF NOT EXISTS commentary(match_id VARCHAR(40), seq BIGINT, body VARCHAR(300), PRIMARY KEY(match_id, seq));
