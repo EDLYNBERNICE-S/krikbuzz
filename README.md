@@ -18,7 +18,7 @@ Leave DB_URL, DB_USER and DB_PASSWORD unset (not empty) to use the local H2 data
 | Stored sequenced balls, scoreboard, WebSocket replay | Done |
 | Predictions and leaderboard | Done; leaderboard refreshes on each ball |
 | Chat, rate limit, moderation | Done; word list is the only check if the AI is unavailable |
-| Ask the match | Partial: score, wickets, run rate, top scorer |
+| Ask the match | Score, players, current over, boundaries, extras, target; refuses other questions |
 | AI commentary | Partial: batches of six while someone is watching, plain lines otherwise |
 | Automated tests, 50-client load check | Not done |
 | Redis scaling, innings summary, bonuses | Not done |
