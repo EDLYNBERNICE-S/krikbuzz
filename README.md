@@ -20,6 +20,7 @@ Leave DB_URL, DB_USER and DB_PASSWORD unset (not empty) to use the local H2 data
 | Chat, rate limit, moderation | Done; word list is the only check if the AI is unavailable |
 | Ask the match | Score, players, current over, boundaries, extras, target; refuses other questions |
 | AI commentary | Partial: batches of six while someone is watching, plain lines otherwise |
+| Responsive UI, loading, empty and error states, keyboard and screen-reader basics | Done; not audited with a screen reader |
 | Automated tests, 50-client load check | Not done |
 | Redis scaling, innings summary, bonuses | Not done |
 
